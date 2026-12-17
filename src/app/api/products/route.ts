@@ -1,4 +1,5 @@
 export const dynamic = "force-dynamic";
+export const preferredRegion = "sin1";
 
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
