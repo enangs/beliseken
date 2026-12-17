@@ -1,4 +1,5 @@
 export const dynamic = "force-dynamic";
+export const preferredRegion = "sin1";
 
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
@@ -125,10 +126,12 @@ export async function GET(
       _count: undefined,
     };
 
-    return NextResponse.json({
+    const response = NextResponse.json({
       success: true,
       data: transformedProduct,
     });
+    response.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=1800');
+    return response;
   } catch (error) {
     console.error('Product detail API error:', error);
     return NextResponse.json(
