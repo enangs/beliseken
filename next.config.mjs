@@ -82,7 +82,7 @@ const nextConfig = {
         ],
       },
       {
-        source: '/api/(.*)',
+        source: '/api/((?!banners|products).*)',
         headers: [
           {
             key: 'Cache-Control',
