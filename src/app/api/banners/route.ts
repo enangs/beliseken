@@ -1,4 +1,5 @@
 export const dynamic = "force-dynamic";
+export const preferredRegion = "sin1";
 
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
@@ -66,7 +67,7 @@ export async function GET(request: NextRequest) {
 
     const response = NextResponse.json({ success: true, data: transformed });
     // Use no-store for admin-fresh data; public pages can stale-while-revalidate
-    response.headers.set('Cache-Control', 'private, no-cache, no-store, must-revalidate');
+    response.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=86400');
     return response;
   } catch (error) {
     console.error('Banners API error:', error);
